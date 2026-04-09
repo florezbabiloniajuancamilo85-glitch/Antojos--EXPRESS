@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Antojos EXPRESS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Lobster:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #8B0000, #ff3c00, #FFD700);
+  color: #fff;
+}
+
+header {
+  background: #8B0000;
+  text-align: center;
+  padding: 20px;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 65px;
+  font-family: 'Lobster', cursive;
+  color: gold;
+}
+
+.header-text h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 6px;
+}
+
+.header-text p {
+  margin-top: 10px;
+}
+
+/* SELECTOR DE MESA */
+.mesa-selector {
+  text-align: center;
+  margin: 20px;
+}
+
+.mesa-selector select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+/* BOTÓN CARRITO MEJORADO */
+.toggle-cart {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: gold;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 30px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* BADGE MESA */
+#mesa-badge {
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+  padding: 40px 20px;
+}
+
+.section-title {
+  grid-column: 1/-1;
+  text-align: center;
+  color: gold;
+  margin: 60px 0 20px;
+  font-size: 34px;
+  border-bottom: 3px solid gold;
+  padding-bottom: 10px;
+}
+
+.card {
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+.card:hover {
+  transform: scale(1.07);
+}
+
+.card h1 {
+  color: gold;
+}
+
+.card button {
+  background: gold;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* CARRITO */
+.cart {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 280px;
+  height: 100%;
+  background: rgba(40,0,0,0.98);
+  padding: 20px;
+  transition: 0.4s;
+}
+
+.cart.active {
+  right: 0;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: green;
+  color: white;
+  padding: 12px;
+  border: none;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-text">
+    <h1>Antojos</h1>
+    <h2>EXPRESS</h2>
+    <p>🔥 Sabor que enamora • 🚀 Rápido • 💯 Calidad</p>
+  </div>
+</header>
+
+<!-- SELECTOR DE MESAS -->
+<div class="mesa-selector">
+  <label>Selecciona Mesa:</label>
+  <select id="mesa" onchange="cambiarMesa()">
+    <option value="1">Mesa 1</option>
+    <option value="2">Mesa 2</option>
+    <option value="3">Mesa 3</option>
+    <option value="4">Mesa 4</option>
+    <option value="5">Mesa 5</option>
+    <option value="6">Mesa 6</option>
+    <option value="7">Mesa 7</option>
+  </select>
+</div>
+
+<!-- BOTÓN CARRITO -->
+<button class="toggle-cart" onclick="toggleCart()">
+  🛒 <span id="mesa-badge">M1</span>
+</button>
+
+<div class="wrapper">
+<div class="container">
+
+<h2 class="section-title">🍗 COMBOS</h2>
+
+<div class="card">
+<h1>Combo Sencillo</h1>
+<p>4 alas + papas + gaseosa</p>
+<p>$20.000</p>
+<button onclick="addToCart('Combo Sencillo',20000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Combo Especial</h1>
+<p>4 alas + papas + yuca + nuggets + gaseosa</p>
+<p>$25.000</p>
+<button onclick="addToCart('Combo Especial',25000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Súper Dúo</h1>
+<p>8 alas + papas + nuggets + yuca + 2 gaseosas</p>
+<p>$40.000</p>
+<button onclick="addToCart('Super Duo',40000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Antojaso</h1>
+<p>12 alas + papas + yuca + nuggets + deditos + gaseosa 1.5L</p>
+<p>$60.000</p>
+<button onclick="addToCart('Antojaso',60000)">Agregar</button>
+</div>
+
+<h2 class="section-title">🍟 ADICIONES</h2>
+
+<div class="card">
+<h1>Ala adicional</h1>
+<p>$3.500</p>
+<button onclick="addToCart('Porción de ala',3500)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Papas</h1>
+<p>$5.000</p>
+<button onclick="addToCart('Porción de papas',5000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Yuca + Nuggets</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Yuca y nuggets',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Deditos</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Porción de deditos',6000)">Agregar</button>
+</div>
+
+<h2 class="section-title">🥤 BEBIDAS</h2>
+
+<div class="card">
+<h1>Michelada</h1>
+<p>Maracuyá o Mango</p>
+<p>$6.000</p>
+<button onclick="addToCart('Michelada',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Familiar</h1>
+<p>$6.000</p>
+<button onclick="addToCart('Gaseosa Familiar',6000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Mediana</h1>
+<p>$4.000</p>
+<button onclick="addToCart('Gaseosa Mediana',4000)">Agregar</button>
+</div>
+
+<div class="card">
+<h1>Gaseosa Personal</h1>
+<p>$2.000</p>
+<button onclick="addToCart('Gaseosa Personal',2000)">Agregar</button>
+</div>
+
+</div>
+</div>
+
+<div class="cart" id="cart">
+<h2>🛒 Pedido  <span id="mesa-num">1</span></h2>
+<ul id="cart-items"></ul>
+<p>Total: $<span id="cart-total">0</span></p>
+<button class="checkout-btn" onclick="checkout()">Pedir por WhatsApp</button>
+</div>
+
+<script>
+
+let mesas = {1: [],2: [],3: [],4: [],5: [],6: [],7: []};
+let mesaActual = 1;
+
+function cambiarMesa() {
+  mesaActual = document.getElementById("mesa").value;
+  document.getElementById("mesa-num").textContent = mesaActual;
+  document.getElementById("mesa-badge").textContent = "M" + mesaActual;
+  render();
+}
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("active");
+}
+
+function addToCart(p, price) {
+  mesas[mesaActual].push({p, price});
+  render();
+}
+
+function removeItem(i) {
+  mesas[mesaActual].splice(i,1);
+  render();
+}
+
+function render() {
+  let list = document.getElementById("cart-items");
+  list.innerHTML = "";
+  let total = 0;
+
+  mesas[mesaActual].forEach((item,i)=>{
+    total += item.price;
+    list.innerHTML += item.p + " $" + item.price +
+    " <button class='delete-btn' onclick='removeItem("+i+")'>X</button><br>";
+  });
+
+  document.getElementById("cart-total").textContent = total;
+}
+
+function checkout() {
+  let msg = "Hola, soy de la Mesa " + mesaActual + " y quiero:%0A";
+  mesas[mesaActual].forEach(i=>{
+    msg += "- " + i.p + "%0A";
+  });
+  window.open("https://wa.me/573206367900?text="+msg);
+}
+
+// INICIALIZA BADGE
+document.getElementById("mesa-badge").textContent = "M" + mesaActual;
+
+</script>
+
+</body>
+</html>
